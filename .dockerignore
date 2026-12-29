@@ -1,0 +1,13 @@
+.env
+bot_database.db
+database.sqlite
+data
+.git
+logs
+node_modules
+dist
+backups
+.env.*
+**/*.log
+**/*.key
+.github

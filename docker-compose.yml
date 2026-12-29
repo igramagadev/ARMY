@@ -1,0 +1,37 @@
+services:
+  bot:
+    build: .
+    container_name: armylyb_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOME: /tmp
+      SECURITY_LOG_DIR: /state/security
+      BACKUP_DIR: /state/archive
+      BACKUP_KEY_FILE: /keys/backup.key
+      DISCORD_BOT_TOKEN_FILE: /keys/discord
+      REPORT_VISION_KEY_FILE: /keys/vision
+      DATABASE_PATH: /app/data/bot_database.db
+      LOG_DIR: /app/data/logs
+    user: "1000:1000"
+    volumes:
+      - ./data:/app/data
+      - "${ARMY_STATE_DIR:?Set ARMY_STATE_DIR}/secrets:/keys:ro"
+      - "${ARMY_STATE_DIR}/archive:/state/archive"
+      - "${ARMY_STATE_DIR}/security:/state/security"
+    healthcheck:
+      test: ["CMD", "node", "scripts/health.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
