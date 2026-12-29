@@ -25,7 +25,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm sbom --sbom-format=cyclonedx > sbom.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: inventory-${{ matrix.node }}
           path: sbom.json
